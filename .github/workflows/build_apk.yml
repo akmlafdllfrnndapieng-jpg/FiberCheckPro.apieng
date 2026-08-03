@@ -38,7 +38,5 @@ jobs:
         with:
           name: FiberCheckPro-APK
           path: build/app/outputs/flutter-apk/app-release.apk
-    ```
 
----
 
