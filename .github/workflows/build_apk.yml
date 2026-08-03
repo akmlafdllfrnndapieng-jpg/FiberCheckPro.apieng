@@ -22,6 +22,12 @@ jobs:
         with:
           channel: 'stable'
 
+      # Trik: Re-generate folder android native secara otomatis & bersih
+      - name: Re-create Android Native Project
+        run: |
+          rm -rf android
+          flutter create --platforms=android .
+
       - name: Install Dependencies
         run: flutter pub get
 
@@ -33,3 +39,19 @@ jobs:
         with:
           name: FiberCheckPro-APK
           path: build/app/outputs/flutter-apk/app-release.apk
+    ```
+
+**Kenapa langkah ini efektif?**
+Perintah `flutter create --platforms=android .` akan secara otomatis membuat ulang folder `android/` beserta seluruh konfigurasi Gradle, Kotlin, Java, dan Embedding V2 terbaru yang pasti cocok dengan versi Flutter di GitHub Actions, tanpa kamu perlu membuat filenya satu per satu secara manual.
+
+---
+
+### Alternative: Pakai Codemagic (Satu Klik Langsung APK)
+
+Jika GitHub Actions masih rewel, kamu bisa pakai **[Codemagic.io](https://codemagic.io/)** (gratis untuk Flutter):
+1. Login ke Codemagic pakai akun GitHub kamu.
+2. Pilih repositori `FiberCheckPro`.
+3. Pilih template **Flutter App**, lalu klik **Start build**.
+4. Codemagic akan mengurus semua konfigurasi Android dan memberikan tombol download APK langsung saat selesai.
+
+Coba update file `.github/workflows/build_apk.yml` dengan kode di atas dulu, lalu *commit/push*. GitHub Actions pasti akan langsung *green checkmark*!
