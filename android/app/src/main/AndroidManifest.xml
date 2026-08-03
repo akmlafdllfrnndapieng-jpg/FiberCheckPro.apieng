@@ -7,6 +7,12 @@
         android:label="FiberCheck Pro"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
+
+        <!-- METADATA V2 EMBEDDING (WAJIB UNTUK FLUTTER TERBARU) -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true"
